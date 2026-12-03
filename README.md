@@ -16,7 +16,7 @@ Summary: Metapackage for the complete core dinrail stack
 Development: https://github.com/gbionics/dinrail
 
 `dinrail` is a convenience metapackage that depends on `libdinrail`,
-`dinrail-devices`, and `dinrail-tools`.
+`dinrail-devices`, `dinrail-tools`, and `dinrail-python`.
 
 About dinrail-devices
 ---------------------
@@ -32,6 +32,20 @@ Development: https://github.com/gbionics/dinrail
 `dinrail-devices` ships the built-in runtime-loaded device plugins for
 dinrail, including the fake control-board device used for development
 and testing.
+
+About dinrail-python
+--------------------
+
+Home: https://github.com/gbionics/dinrail
+
+Package license: BSD-3-Clause
+
+Summary: Python bindings for dinrail
+
+Development: https://github.com/gbionics/dinrail
+
+`dinrail-python` ships the `dinrail` Python module for working with
+dinrail devices and interfaces.
 
 About dinrail-tools
 -------------------
@@ -171,6 +185,7 @@ Current release info
 | --- | --- | --- | --- |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-dinrail-green.svg)](https://anaconda.org/conda-forge/dinrail) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/dinrail.svg)](https://anaconda.org/conda-forge/dinrail) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/dinrail.svg)](https://anaconda.org/conda-forge/dinrail) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/dinrail.svg)](https://anaconda.org/conda-forge/dinrail) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-dinrail--devices-green.svg)](https://anaconda.org/conda-forge/dinrail-devices) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/dinrail-devices.svg)](https://anaconda.org/conda-forge/dinrail-devices) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/dinrail-devices.svg)](https://anaconda.org/conda-forge/dinrail-devices) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/dinrail-devices.svg)](https://anaconda.org/conda-forge/dinrail-devices) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-dinrail--python-green.svg)](https://anaconda.org/conda-forge/dinrail-python) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/dinrail-python.svg)](https://anaconda.org/conda-forge/dinrail-python) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/dinrail-python.svg)](https://anaconda.org/conda-forge/dinrail-python) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/dinrail-python.svg)](https://anaconda.org/conda-forge/dinrail-python) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-dinrail--tools-green.svg)](https://anaconda.org/conda-forge/dinrail-tools) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/dinrail-tools.svg)](https://anaconda.org/conda-forge/dinrail-tools) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/dinrail-tools.svg)](https://anaconda.org/conda-forge/dinrail-tools) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/dinrail-tools.svg)](https://anaconda.org/conda-forge/dinrail-tools) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-dinrail--yarp-green.svg)](https://anaconda.org/conda-forge/dinrail-yarp) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/dinrail-yarp.svg)](https://anaconda.org/conda-forge/dinrail-yarp) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/dinrail-yarp.svg)](https://anaconda.org/conda-forge/dinrail-yarp) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/dinrail-yarp.svg)](https://anaconda.org/conda-forge/dinrail-yarp) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-dinrail--yarp--devices-green.svg)](https://anaconda.org/conda-forge/dinrail-yarp-devices) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/dinrail-yarp-devices.svg)](https://anaconda.org/conda-forge/dinrail-yarp-devices) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/dinrail-yarp-devices.svg)](https://anaconda.org/conda-forge/dinrail-yarp-devices) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/dinrail-yarp-devices.svg)](https://anaconda.org/conda-forge/dinrail-yarp-devices) |
@@ -195,7 +210,7 @@ How to use
 <summary>With conda</summary>
 
 ```
-conda install dinrail dinrail-devices dinrail-tools dinrail-yarp dinrail-yarp-devices dinrail-yarp-tools libdinrail libdinrail-yarp
+conda install dinrail dinrail-devices dinrail-python dinrail-tools dinrail-yarp dinrail-yarp-devices dinrail-yarp-tools libdinrail libdinrail-yarp
 ```
 
 </details>
@@ -204,7 +219,7 @@ conda install dinrail dinrail-devices dinrail-tools dinrail-yarp dinrail-yarp-de
 <summary>With mamba</summary>
 
 ```
-mamba install dinrail dinrail-devices dinrail-tools dinrail-yarp dinrail-yarp-devices dinrail-yarp-tools libdinrail libdinrail-yarp
+mamba install dinrail dinrail-devices dinrail-python dinrail-tools dinrail-yarp dinrail-yarp-devices dinrail-yarp-tools libdinrail libdinrail-yarp
 ```
 
 </details>
@@ -214,9 +229,9 @@ mamba install dinrail dinrail-devices dinrail-tools dinrail-yarp dinrail-yarp-de
 
 ```
 # for adding to your local project
-pixi add dinrail dinrail-devices dinrail-tools dinrail-yarp dinrail-yarp-devices dinrail-yarp-tools libdinrail libdinrail-yarp
+pixi add dinrail dinrail-devices dinrail-python dinrail-tools dinrail-yarp dinrail-yarp-devices dinrail-yarp-tools libdinrail libdinrail-yarp
 # for installing globally
-pixi global install dinrail dinrail-devices dinrail-tools dinrail-yarp dinrail-yarp-devices dinrail-yarp-tools libdinrail libdinrail-yarp
+pixi global install dinrail dinrail-devices dinrail-python dinrail-tools dinrail-yarp dinrail-yarp-devices dinrail-yarp-tools libdinrail libdinrail-yarp
 ```
 
 </details>

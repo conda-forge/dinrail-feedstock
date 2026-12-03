@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.3.1"
+  version: "0.4.0"
 
 recipe:
   name: dinrail-split
@@ -9,7 +9,7 @@ recipe:
 
 source:
   url: https://github.com/gbionics/dinrail/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 6e08f76e66ca0bc3adb9705aa392f9e95e12e918910f93b2307b8cd080f5b308
+  sha256: 8069ff0093154dca900c40d69b0632e9f489c1528693386598a96eb5947892e9
 
 build:
   number: 0
@@ -104,7 +104,7 @@ outputs:
         - ${{ stdlib('c') }}
         - cmake
         - ninja
-        - pkg-config
+        - pkgconf
       host:
         - ${{ pin_subpackage('libdinrail', upper_bound='x.x.x') }}
         - cli11
@@ -122,21 +122,59 @@ outputs:
         with the core dinrail framework and its device abstractions.
 
   - package:
+      name: dinrail-python
+    build:
+      script:
+        file: build-dinrail-python
+    requirements:
+      build:
+        - ${{ compiler('cxx') }}
+        # Workaround for https://github.com/conda-forge/clangdev-feedstock/issues/481
+        - if: osx
+          then: clang-tools
+        - ${{ stdlib('c') }}
+        - cmake
+        - ninja
+      host:
+        - ${{ pin_subpackage('libdinrail', upper_bound='x.x.x') }}
+        - ycm-cmake-modules
+        - libsharedlibpp
+        - python
+        - numpy
+        - pybind11
+        - pybind11-abi
+      run:
+        - ${{ pin_subpackage('libdinrail', upper_bound='x.x.x') }}
+        - python
+        - numpy
+    tests:
+      - python:
+          imports:
+            - dinrail
+    about:
+      summary: Python bindings for dinrail
+      description: |
+        `dinrail-python` ships the `dinrail` Python module for working with
+        dinrail devices and interfaces.
+
+  - package:
       name: dinrail
     requirements:
       run:
         - ${{ pin_subpackage('libdinrail', upper_bound='x.x.x') }}
         - ${{ pin_subpackage('dinrail-devices', upper_bound='x.x.x') }}
         - ${{ pin_subpackage('dinrail-tools', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dinrail-python', upper_bound='x.x.x') }}
     tests:
       - script:
           - dinrail --help
           - dinrail dev --list
+          - python -c "import dinrail"
     about:
       summary: Metapackage for the complete core dinrail stack
       description: |
         `dinrail` is a convenience metapackage that depends on `libdinrail`,
-        `dinrail-devices`, and `dinrail-tools`.
+        `dinrail-devices`, `dinrail-tools`, and `dinrail-python`.
 
   - package:
       name: libdinrail-yarp
@@ -273,13 +311,14 @@ about:
   summary: Lightweight robot device abstraction framework.
   description: |
     dinrail is a lightweight framework for defining, loading, and using robot
-    device abstractions, with optional tools and YARP integration.
+    device abstractions, with tools, Python bindings, and optional YARP integration.
 
     The recipe provides the following outputs:
 
     - `libdinrail`: core C++ shared library, public headers, and CMake package files.
     - `dinrail-devices`: built-in runtime-loaded device plugins.
     - `dinrail-tools`: command-line tools for the core dinrail framework.
+    - `dinrail-python`: Python bindings for dinrail.
     - `dinrail`: convenience metapackage for the complete core dinrail stack.
     - `libdinrail-yarp`: C++ conversion library and headers for YARP interoperability.
     - `dinrail-yarp-devices`: runtime-loaded YARP device plugins for dinrail.
