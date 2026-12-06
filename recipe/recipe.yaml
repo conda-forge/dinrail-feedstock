@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.4.0"
+  version: "0.4.1"
 
 recipe:
   name: dinrail-split
@@ -9,10 +9,10 @@ recipe:
 
 source:
   url: https://github.com/gbionics/dinrail/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 8069ff0093154dca900c40d69b0632e9f489c1528693386598a96eb5947892e9
+  sha256: af842db996a4e35d02cad1847e11b4ffaa4ff0e9dbb33d7560386d03ccef23fc
 
 build:
-  number: 1
+  number: 0
 
 # For what regards run_exports, we use x.x as that is the project policy,
 # see https://github.com/gbionics/dinrail#versioning-policy .
